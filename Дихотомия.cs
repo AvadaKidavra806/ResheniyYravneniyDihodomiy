@@ -1,4 +1,5 @@
-﻿using System;
+﻿using NCalc;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.AccessControl;
@@ -55,7 +56,8 @@ namespace Дихотомия
                 //foreach (string gh in vfunc) Console.WriteLine(gh);
 
             }
-            vvodfunkcii();
+            //vvodfunkcii();
+            //ЛинейноеУравнение();
             void ЛинейноеУравнение ()
             {
                 double kLin = 0, bLin = 0; byte ВыходaLin = 0, ВыходbLin = 0, ВыходЭпсилон = 0; string Закончить; int эпсилон = 0;
@@ -335,18 +337,6 @@ namespace Дихотомия
                 }
                 Console.WriteLine("Это d: " + d);
             }
-            //КвадратноеУравнение();
-            //образец для ввода
-            /*while (a != 0)
-            {
-                if (!double.TryParse(Console.ReadLine(), out x))
-                    Console.Write("Ошибка! x введен неверно, введите еще раз ");
-                else if (x <= 0)
-                    Console.Write("При таком значении x основание натурального логарифма неположительно, т.к. область определения z, z>0" +
-                        "\nПри произведении получится положительное число только если оба множителя положительны \nВведите x еще раз ");
-                else
-                    a = 0;
-            }*/
             void СложныеСтроки()
             {
                 Console.Write("Введите числа через точку с запятой или пробел ");
@@ -379,6 +369,61 @@ namespace Дихотомия
             }
             //СложныеСтроки();
             //==================================
+            void das()
+            {
+                bool l;
+                string s;
+                do
+                {
+                    Console.Write("Введите функцию ");
+                    s = Console.ReadLine();
+                    while (s.Length == 0)
+                    {
+                        Console.Write("Введите функцию еще раз ");
+                        s = Console.ReadLine();
+                    }
+                    l = s[0] != 'z';
+                    if (l)
+                        gh();
+                    else
+                        return;
+                    void gh()
+                    {
+                        var g = new NCalc.Expression(s, ExpressionOptions.IgnoreCaseAtBuiltInFunctions);
+                        if (g.HasErrors())
+                        {
+                            Console.WriteLine("Ошибка в функции!");
+                            return;
+                        }
+                        var parameters = g.GetParameterNames(); //получение названия параметров в виде list
+                                                                // Console.WriteLine(string.Join(", ", parameters)); //вывод аргументов
+                        if (parameters.Count == 0)
+                        {
+                            Console.WriteLine("Введенная \"функция\" не содержит аргументов, поэтому не является функцией");
+                            return;
+                        }
+                        if (parameters.Count != 1) // отработка на несколько аргументов
+                        {
+                            Console.WriteLine("Введена функция с несколькими аргументами, такую не вычисляем! ");
+                            return;
+                        }
+                        Console.Write("Введите значение " + parameters[0] + " ");
+                        g.Parameters[parameters[0]] = Console.ReadLine();
+                        if (!(double.Equals(g.Evaluate(), double.NaN) || double.Equals(g.Evaluate(), double.NegativeInfinity) || double.Equals(g.Evaluate(), double.PositiveInfinity)))
+                        {
+                            Console.WriteLine("Условие выполняется!");
+                            Console.WriteLine("значение \"функции\" : " + g.Evaluate());
+                            Console.WriteLine("тип значения \"функции\" : " + g.Evaluate().GetType());
+                        }
+                        else
+                            Console.WriteLine("Ограничения!");
+                    }
+                }
+                while (true);
+            }
+            das();
+            //- cos (x) / (2 * sqrt (10-2*sin(x))) for sin (x) + 2 * x ** 2 - 5
+
             Console.Write("Для завершения программы нажмите Enter ");
             Console.ReadLine();
         }

@@ -135,9 +135,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Дихотомия.cs" />
+    <Compile Include="Дихотомия решение.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
